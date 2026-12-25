@@ -1,6 +1,11 @@
 <template>
-  <q-page class="flex flex-center bg-black font-inter relative-position">
-    <q-btn icon="home" flat round color="white" class="absolute-top-left q-ma-md z-max" to="/" />
+  <q-page class="bg-black font-inter relative-position">
+    <SupabaseSetupBanner v-if="!isSupabaseConfigured" />
+    <div class="auth-page-body">
+    <div class="auth-home-row">
+      <q-btn icon="home" flat round color="white" to="/" />
+    </div>
+    <div class="flex flex-center auth-card-wrap">
     <div class="auth-card q-pa-xl rounded-xl relative-position z-10">
       <div class="absolute-inset bg-grid opacity-10"></div>
 
@@ -62,6 +67,7 @@
           no-caps
           class="full-width rounded-borders hover-lift q-mt-lg"
           :loading="authStore.loading"
+          :disable="!isSupabaseConfigured"
         />
 
         <div class="text-center q-mt-lg text-grey-6">
@@ -81,6 +87,8 @@
         {{ authStore.error }}
       </div>
     </div>
+    </div>
+    </div>
   </q-page>
 </template>
 
@@ -89,6 +97,8 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from 'stores/auth'
 import { useQuasar } from 'quasar'
+import { isSupabaseConfigured } from 'boot/supabase'
+import SupabaseSetupBanner from 'components/SupabaseSetupBanner.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -126,6 +136,19 @@ const onSubmit = async () => {
     system-ui,
     -apple-system,
     sans-serif;
+}
+
+.auth-page-body {
+  min-height: calc(100vh - 88px);
+}
+
+.auth-home-row {
+  padding: 8px 12px 0;
+}
+
+.auth-card-wrap {
+  min-height: calc(100vh - 160px);
+  padding: 16px;
 }
 
 .auth-card {

@@ -447,12 +447,8 @@ const saveStudent = async () => {
     } else {
       // REGISTER NEW
       // 1. Create User (Temp Client)
-      const { createClient } = await import('@supabase/supabase-js')
-      const tempClient = createClient(
-        import.meta.env.VITE_SUPABASE_URL,
-        import.meta.env.VITE_SUPABASE_ANON_KEY,
-        { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } },
-      )
+      const { createTempAuthClient } = await import('boot/supabase')
+      const tempClient = createTempAuthClient()
 
       const { data: authData, error: signUpError } = await tempClient.auth.signUp({
         email: form.value.email,

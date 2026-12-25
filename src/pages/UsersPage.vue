@@ -375,20 +375,8 @@ const saveUser = async () => {
     } else {
       // Create new user using a temporary, non-persisted Supabase client
       // This allows acting as "another user" (signing them up) without logging out the Admin.
-
-      const { createClient } = await import('@supabase/supabase-js')
-
-      const tempClient = createClient(
-        import.meta.env.VITE_SUPABASE_URL,
-        import.meta.env.VITE_SUPABASE_ANON_KEY,
-        {
-          auth: {
-            persistSession: false, // Don't overwrite admin session
-            autoRefreshToken: false,
-            detectSessionInUrl: false,
-          },
-        },
-      )
+      const { createTempAuthClient } = await import('boot/supabase')
+      const tempClient = createTempAuthClient()
 
       const { data: authData, error: signUpError } = await tempClient.auth.signUp({
         email: newUser.value.email,

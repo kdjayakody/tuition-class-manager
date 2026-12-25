@@ -1,7 +1,12 @@
 <template>
-  <q-page class="bg-black text-white font-inter">
+  <q-page class="bg-black text-white font-inter landing-page">
+    <SupabaseSetupBanner v-if="!isSupabaseConfigured" class="setup-banner-home" />
+
     <!-- Header -->
-    <header class="q-py-md q-px-md flex items-center justify-between glass-header fixed-top z-max">
+    <header
+      class="q-py-md q-px-md flex items-center justify-between glass-header z-max"
+      :class="isSupabaseConfigured ? 'fixed-top' : 'header-below-banner'"
+    >
       <div class="flex items-center">
         <q-icon name="school" size="32px" class="q-mr-sm" />
         <div class="text-h6 text-weight-bold tracking-wide">ClassMaster</div>
@@ -40,6 +45,7 @@
     <!-- Hero Section -->
     <section
       class="min-h-screen flex items-center justify-center relative-position overflow-hidden hero-section"
+      :class="{ 'hero-with-banner': !isSupabaseConfigured }"
     >
       <div class="absolute-full gradient-overlay z-1"></div>
 
@@ -295,6 +301,8 @@
 <script setup>
 import { useAuthStore } from 'stores/auth'
 import { useRouter } from 'vue-router'
+import { isSupabaseConfigured } from 'boot/supabase'
+import SupabaseSetupBanner from 'components/SupabaseSetupBanner.vue'
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -359,6 +367,14 @@ const features = [
     sans-serif;
 }
 
+.landing-page {
+  overflow-x: hidden;
+}
+
+.landing-page img {
+  max-width: 100%;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -371,6 +387,21 @@ const features = [
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.setup-banner-home {
+  position: relative;
+  z-index: 10000;
+  margin: 0;
+  border-radius: 0;
+}
+
+.header-below-banner {
+  position: relative;
+}
+
+.hero-with-banner {
+  padding-top: 50px;
 }
 
 .bg-gradient-white {

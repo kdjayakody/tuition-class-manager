@@ -34,9 +34,20 @@ export default defineRouter(function (/* { store, ssrContext } */) {
   })
 
   Router.beforeEach(async (to, from, next) => {
+    const { supabase, isSupabaseConfigured } = await import('boot/supabase')
+
+    if (!isSupabaseConfigured) {
+      if (to.matched.some((record) => record.meta.requiresAuth)) {
+        next({ path: '/login' })
+      } else {
+        next()
+      }
+      return
+    }
+
     const {
       data: { session },
-    } = await import('boot/supabase').then((m) => m.supabase.auth.getSession())
+    } = await supabase.auth.getSession()
 
     if (to.matched.some((record) => record.meta.requiresAuth) && !session) {
       next({ path: '/login' })

@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { supabase } from 'boot/supabase'
+import { supabase, isSupabaseConfigured, supabaseConfigMessage } from 'boot/supabase'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -12,6 +12,9 @@ export const useAuthStore = defineStore('auth', {
       this.loading = true
       this.error = null
       try {
+        if (!isSupabaseConfigured) {
+          throw new Error(supabaseConfigMessage)
+        }
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
@@ -30,6 +33,9 @@ export const useAuthStore = defineStore('auth', {
       this.loading = true
       this.error = null
       try {
+        if (!isSupabaseConfigured) {
+          throw new Error(supabaseConfigMessage)
+        }
         const { data, error } = await supabase.auth.signInWithPassword({
           email,
           password,
@@ -54,6 +60,10 @@ export const useAuthStore = defineStore('auth', {
       }
     },
     async checkUser() {
+      if (!isSupabaseConfigured) {
+        this.user = null
+        return
+      }
       const { data } = await supabase.auth.getSession()
       this.user = data.session?.user || null
     },
