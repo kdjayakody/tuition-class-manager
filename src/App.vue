@@ -5,11 +5,16 @@
 <script setup>
 import { onMounted } from 'vue'
 import { useAuthStore } from 'stores/auth'
-import { supabase } from 'boot/supabase'
+import { supabase, isSupabaseConfigured } from 'boot/supabase'
 
 const authStore = useAuthStore()
 
 onMounted(() => {
+  if (!isSupabaseConfigured) {
+    authStore.user = null
+    return
+  }
+
   authStore.checkUser()
 
   supabase.auth.onAuthStateChange((event, session) => {

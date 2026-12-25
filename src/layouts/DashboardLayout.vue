@@ -103,6 +103,7 @@
     </q-drawer>
 
     <q-page-container>
+      <SupabaseSetupBanner />
       <router-view />
     </q-page-container>
   </q-layout>
@@ -112,6 +113,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from 'stores/auth'
+import SupabaseSetupBanner from 'components/SupabaseSetupBanner.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()

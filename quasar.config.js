@@ -40,14 +40,15 @@ export default defineConfig((ctx) => {
         node: 'node20',
       },
 
-      vueRouterMode: 'history', // available values: 'hash', 'history'
+      // Hash mode is required for GitHub Pages, which cannot rewrite SPA routes.
+      vueRouterMode: process.env.GITHUB_PAGES === 'true' ? 'hash' : 'history',
       // vueRouterBase,
       // vueDevtools,
       // vueOptionsAPI: false,
 
       // rebuildCache: true, // rebuilds Vite/linter/etc cache on startup
 
-      // publicPath: '/',
+      publicPath: process.env.GITHUB_PAGES === 'true' ? '/tuition-class-manager/' : '/',
       // analyze: true,
       env: {
         VITE_SUPABASE_URL: process.env.VITE_SUPABASE_URL || '',
